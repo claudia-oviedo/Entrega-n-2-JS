@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Tienda de trajes de baño</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+   <header class="container">
+       <h1>Tienda de Trajes de Baño</h1>
+ </header>
+   <main class="container grid">
+ <!-- Panel de usuario y resumen -->
+   <aside>
+     <section class="panel">
+       <h2>Tu sesión</h2>
+       <form id="clientForm" class="form" autocomplete="off">
+         <div class="field">
+           <label for="clientName">Nombre</label>
+           <input id="clientName" name="clientName" type="text"
+ placeholder="Ingresa tu nombre" minlength="2" required />
+         </div>
+          <div class="actions">
+             <button type="submit" class="primary">Guardar nombre</button>
+           </div>
+            <p id="clientMsg" class="msg" aria-live="polite"></p>
+       </form>
+    </section>
+
+    <section class="panel">
+       <h2>Carrito</h2>
+        <ul id="cartList" class="cart"></ul>
+         <div class="cart-summary">
+           <p><strong>Ítems:</strong> <span id="cartItems">0</span></p>
+           <p><strong>Subtotal:</strong> $<span id="cartSubtotal">0</span>
+ CLP</p>
+           <p><strong>IVA (19%):</strong> $<span id="cartTax">0</span> CLP</p>
+           <p class="total"><strong>Total:</strong> $<span id="cartTotal">0</
+ span> CLP</p>
+         </div>
+          <div class="actions">
+             <button id="clearCartBtn" class="danger">Vaciar carrito</button>
+             <button id="checkoutBtn" class="primary">Checkout</button>
+           </div>
+           <p id="cartMsg" class="msg" aria-live="polite"></p>
+       </section>
+     </aside>
+
+
+    
+ <!-- Catálogo -->
+   <section>
+     <h2>Catálogo</h2>
+     <div class="toolbar">
+       <input id="searchInput" type="text" placeholder="Buscar producto..." />
+       <select id="sortSelect" aria-label="Ordenar">
+         <option value="default">Ordenar</option>
+         <option value="price-asc">Precio: menor a mayor</option>
+         <option value="price-desc">Precio: mayor a menor</option>
+         <option value="name-asc">Nombre A-Z</option>
+         <option value="name-desc">Nombre Z-A</option>
+    </select>
+     </div>
+     
+     <ul id="productList" class="cards" aria-live="polite"></ul>
+
+
+ <!-- Form para extender el catálogo (demostración de formularios + 
+validación) -->
+    <details class="panel">
+      <summary>¿Quieres agregar un nuevo producto al catálogo?</summary>
+      <form id="addProductForm" class="form">
+        <div class="field">
+          <label for="pName">Nombre</label>
+          <input id="pName" name="name" type="text" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="pPrice">Precio (CLP)</label>
+            <input id="pPrice" name="price" type="number" required min="1" step="1" />
+            </div>
+          <div class="field">
+            <label for="pSizes">Tallas (separadas por coma)</label>
+            <input id="pSizes" name="sizes" type="text" placeholder="s,m,l,xl" required />
+            </div>
+            <div class="actions">
+              <button type="submit" class="primary">Agregar</button>
+              <button type="reset" class="secondary">Limpiar</button>
+            </div>
+             <p id="formMsg" class="msg" aria-live="polite"></p>
+          </form>
+       </details>
+       </section>
+    </main>
+
+ <footer class="container footer">
+   <small>Simulador — © Tu Nombre Apellido</small>
+   </footer>
+
+    <script src="./js/storage.js" type="module"></script>
+    <script src="./js/app.js" type="module"></script>
+ </body>
+ </html>
